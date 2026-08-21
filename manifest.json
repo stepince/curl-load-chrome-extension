@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Curl Load Workspace Launcher",
+  "version": "1.0",
+  "description": "Opens the Workbench and Dashboard together as a Chrome tab group.",
+  "permissions": [
+    "tabs",
+    "tabGroups",
+    "storage"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "options_page": "options.html"
+}

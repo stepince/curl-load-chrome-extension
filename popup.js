@@ -1,0 +1,76 @@
+async function isReachable(url) {
+  try {
+    // no-cors: we only care whether the TCP connection/request succeeds, not the
+    // response body — this lets us detect "container not running" without needing
+    // the target server to allow cross-origin reads.
+    await fetch(url, { mode: 'no-cors', cache: 'no-store', signal: AbortSignal.timeout(2000) });
+    return true;
+  } catch (err) {
+    return false;
+  }
+}
+
+async function openWorkspace() {
+  const config = await getConfig();
+  const urlsToCheck = [config.workbenchUrl, config.dashboardUrl];
+
+  const reachability = await Promise.all(urlsToCheck.map(isReachable));
+  const unreachable = urlsToCheck.filter((_, i) => !reachability[i]);
+  if (unreachable.length) {
+    const err = new Error(`Can't reach ${unreachable.join(', ')} — start the container with the docker command below first.`);
+    err.containerDown = true;
+    throw err;
+  }
+
+  const currentWindow = await chrome.windows.getCurrent();
+
+  // active: false on both — an active new tab shifts focus and closes this popup
+  // mid-script, killing the second tab/group calls before they run.
+  const workbenchTab = await chrome.tabs.create({ url: config.workbenchUrl, windowId: currentWindow.id, active: false });
+  const dashboardTab = await chrome.tabs.create({ url: config.dashboardUrl, windowId: currentWindow.id, active: false });
+
+  const groupId = await chrome.tabs.group({ tabIds: [workbenchTab.id, dashboardTab.id] });
+  await chrome.tabGroups.update(groupId, { title: 'curl-load', color: 'blue' });
+
+  // Safe to steal focus now — everything else has already finished.
+  await chrome.tabs.update(workbenchTab.id, { active: true });
+}
+
+document.getElementById('openWorkspace').addEventListener('click', () => {
+  const status = document.getElementById('status');
+  const dockerSection = document.getElementById('dockerSection');
+  status.textContent = '';
+  dockerSection.classList.remove('attention');
+
+  openWorkspace().catch((err) => {
+    console.error('Failed to open workspace:', err);
+    status.textContent = err.containerDown ? err.message : 'Failed to open workspace — see console.';
+    if (err.containerDown) {
+      dockerSection.classList.add('attention');
+    }
+  });
+});
+
+document.getElementById('openOptions').addEventListener('click', (e) => {
+  e.preventDefault();
+  chrome.runtime.openOptionsPage();
+});
+
+const CHECK_ICON = '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" xmlns="http://www.w3.org/2000/svg">'
+  + '<path d="M3 8.5L6.2 11.7L13 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+document.getElementById('copyDockerCommand').addEventListener('click', () => {
+  const button = document.getElementById('copyDockerCommand');
+  const command = document.getElementById('dockerCommand').textContent;
+  navigator.clipboard.writeText(command).then(() => {
+    const originalIcon = button.innerHTML;
+    button.innerHTML = CHECK_ICON;
+    button.classList.add('copied');
+    setTimeout(() => {
+      button.innerHTML = originalIcon;
+      button.classList.remove('copied');
+    }, 1500);
+  }).catch((err) => {
+    console.error('Failed to copy docker command:', err);
+  });
+});

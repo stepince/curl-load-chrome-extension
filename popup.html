@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>curl-load Launcher</title>
+  <link rel="stylesheet" type="text/css" href="styles.css">
+</head>
+<body class="popup">
+  <h2>curl-load</h2>
+  <button type="button" id="openWorkspace">Open curl-load workspace</button>
+  <p id="status"></p>
+
+  <div class="docker-section" id="dockerSection">
+    <div class="docker-header">
+      <label>Run locally:</label>
+      <button type="button" id="copyDockerCommand" class="icon-button" title="Copy to clipboard" aria-label="Copy to clipboard">
+        <svg viewBox="0 0 16 16" width="16" height="16" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="5" y="5" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5" stroke="currentColor" stroke-width="1.4"/>
+        </svg>
+      </button>
+    </div>
+    <code id="dockerCommand">docker run -p 3000:3000 -p 5665:5665 -v curl-load-runs:/app/runs curlload/curl-load-runner:latest</code>
+  </div>
+
+  <div class="footer-links">
+    <a href="#" id="openOptions">&#9881; Configure URLs</a>
+    <a href="https://github.com/support-curl-load/curl-load-support" target="_blank" rel="noopener noreferrer">Help &amp; Support</a>
+  </div>
+  <script src="config.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
