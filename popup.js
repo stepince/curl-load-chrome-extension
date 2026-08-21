@@ -17,7 +17,7 @@ async function openWorkspace() {
   const reachability = await Promise.all(urlsToCheck.map(isReachable));
   const unreachable = urlsToCheck.filter((_, i) => !reachability[i]);
   if (unreachable.length) {
-    const err = new Error(`Can't reach ${unreachable.join(', ')} — start the container with the docker command below first.`);
+    const err = new Error(`Can't reach ${unreachable.join(', ')} — start it locally with the docker command below, or update the URLs to point at a running remote instance.`);
     err.containerDown = true;
     throw err;
   }
