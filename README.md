@@ -1,6 +1,6 @@
 # Curl Load Workspace Launcher
 
-A Chrome extension (Manifest V3) that opens the Workbench and Dashboard together in a single Chrome tab group, one click from the toolbar.
+A Chrome extension (Manifest V3) that opens the curl-load Workbench, grouped under a "curl-load" Chrome tab group, one click from the toolbar.
 
 ## Loading the extension
 
@@ -12,23 +12,23 @@ A Chrome extension (Manifest V3) that opens the Workbench and Dashboard together
 
 1. Click the extension icon.
 2. If the container isn't running yet, copy and run the docker command shown in the popup.
-3. Click **Open curl-load workspace** — this opens two new tabs (Workbench, then Dashboard) in the current window and groups them together under a "curl-load" tab group.
+3. Click **Open curl-load workspace** — this opens (or reuses/focuses, if already open) the Workbench tab, placed in a "curl-load" tab group.
+4. From there, click the **curl-load dashboard →** link in the Workbench's header to open the Dashboard. Because that's a real click (not something the extension does programmatically), Chrome properly links the two tabs together — so later clicks on either the Dashboard's "curl-load workbench →" link or the Workbench's "curl-load dashboard →" link reliably reuse the same tab instead of opening duplicates.
 
-Before opening the tabs, the extension checks that the Workbench URL and Dashboard URL are actually reachable. If either isn't (e.g. the container hasn't been started), it shows an error and highlights the docker command instead of opening broken tabs.
+Before opening the tab, the extension checks that the Workbench URL is actually reachable. If it isn't (e.g. the container hasn't been started), it shows an error and highlights the docker command instead of opening a broken tab.
 
 ## Configuration
 
-Click **⚙ Configure URLs** in the popup (or right-click the extension icon → Options) to change the Workbench and Dashboard URLs. Defaults:
+Click **⚙ Configure URL** in the popup (or right-click the extension icon → Options) to change the Workbench URL. Default:
 
 - Workbench: `http://localhost:3000/load-tester.html`
-- Dashboard: `http://localhost:3000/`
 
 Settings are saved locally via `chrome.storage.local` and persist across browser restarts.
 
 ## Files
 
 - `manifest.json` — MV3 manifest (permissions: `tabs`, `tabGroups`, `storage`)
-- `config.js` — shared defaults/get/save helpers for the workbench and dashboard URLs, used by both `popup.js` and `options.js`
+- `config.js` — shared defaults/get/save helpers for the workbench URL, used by both `popup.js` and `options.js`
 - `popup.html` / `popup.js` — toolbar popup with the "Open curl-load workspace" action
-- `options.html` / `options.js` — settings page for the two URLs
+- `options.html` / `options.js` — settings page for the Workbench URL
 - `styles.css` — shared styling for popup and options pages

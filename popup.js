@@ -10,30 +10,38 @@ async function isReachable(url) {
   }
 }
 
+// Reuses an existing tab already showing this exact URL instead of opening a
+// duplicate.
+async function findOrCreateTab(url, windowId) {
+  const allTabs = await chrome.tabs.query({});
+  const existing = allTabs.find((tab) => tab.url === url);
+  if (existing) return existing;
+  return chrome.tabs.create({ url, windowId, active: false });
+}
+
 async function openWorkspace() {
   const config = await getConfig();
-  const urlsToCheck = [config.workbenchUrl, config.dashboardUrl];
 
-  const reachability = await Promise.all(urlsToCheck.map(isReachable));
-  const unreachable = urlsToCheck.filter((_, i) => !reachability[i]);
-  if (unreachable.length) {
-    const err = new Error(`Can't reach ${unreachable.join(', ')} — start it locally with the docker command below, or update the URLs to point at a running remote instance.`);
+  const reachable = await isReachable(config.workbenchUrl);
+  if (!reachable) {
+    const err = new Error(`Can't reach ${config.workbenchUrl} — start it locally with the docker command below, or update the URL to point at a running remote instance.`);
     err.containerDown = true;
     throw err;
   }
 
   const currentWindow = await chrome.windows.getCurrent();
 
-  // active: false on both — an active new tab shifts focus and closes this popup
-  // mid-script, killing the second tab/group calls before they run.
-  const workbenchTab = await chrome.tabs.create({ url: config.workbenchUrl, windowId: currentWindow.id, active: false });
-  const dashboardTab = await chrome.tabs.create({ url: config.dashboardUrl, windowId: currentWindow.id, active: false });
+  // Only the Workbench is opened directly — from there, the in-page "curl-load
+  // dashboard →" link opens the Dashboard as a real user click, which properly
+  // establishes an opener relationship so later window.open(url, name) calls
+  // reliably reuse that tab (something chrome.tabs.create never allows for).
+  const workbenchTab = await findOrCreateTab(config.workbenchUrl, currentWindow.id);
 
-  const groupId = await chrome.tabs.group({ tabIds: [workbenchTab.id, dashboardTab.id] });
+  const groupId = await chrome.tabs.group({ tabIds: [workbenchTab.id] });
   await chrome.tabGroups.update(groupId, { title: 'curl-load', color: 'blue' });
 
-  // Safe to steal focus now — everything else has already finished.
   await chrome.tabs.update(workbenchTab.id, { active: true });
+  await chrome.windows.update(workbenchTab.windowId, { focused: true });
 }
 
 document.getElementById('openWorkspace').addEventListener('click', () => {

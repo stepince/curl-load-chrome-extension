@@ -1,16 +1,14 @@
 document.addEventListener('DOMContentLoaded', async () => {
   const config = await getConfig();
   document.getElementById('workbenchUrl').value = config.workbenchUrl;
-  document.getElementById('dashboardUrl').value = config.dashboardUrl;
 });
 
 document.getElementById('settingsForm').addEventListener('submit', async (e) => {
   e.preventDefault();
 
   const workbenchUrl = document.getElementById('workbenchUrl').value.trim();
-  const dashboardUrl = document.getElementById('dashboardUrl').value.trim();
 
-  await saveConfig({ workbenchUrl, dashboardUrl });
+  await saveConfig({ workbenchUrl });
 
   const savedMsg = document.getElementById('savedMsg');
   savedMsg.classList.add('visible');
