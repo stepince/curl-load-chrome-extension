@@ -1,10 +1,9 @@
 {
   "manifest_version": 3,
   "name": "Curl Load Workspace Launcher",
-  "version": "1.9",
+  "version": "1.10",
   "description": "Opens the curl-load Workbench, grouped under a Chrome tab group.",
   "permissions": [
-    "tabs",
     "tabGroups",
     "storage"
   ],

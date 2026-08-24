@@ -10,13 +10,23 @@ async function isReachable(url) {
   }
 }
 
-// Reuses an existing tab already showing this exact URL instead of opening a
-// duplicate.
+// Reuses the tab we previously opened (tracked by id) instead of opening a
+// duplicate. Reading other tabs' URLs would require the "tabs" permission,
+// so instead we remember the id of the tab we created and just point it back
+// at the target URL — that works without any extra permission.
 async function findOrCreateTab(url, windowId) {
-  const allTabs = await chrome.tabs.query({});
-  const existing = allTabs.find((tab) => tab.url === url);
-  if (existing) return existing;
-  return chrome.tabs.create({ url, windowId, active: false });
+  const { workbenchTabId } = await chrome.storage.local.get(['workbenchTabId']);
+  if (workbenchTabId != null) {
+    try {
+      return await chrome.tabs.update(workbenchTabId, { url });
+    } catch (err) {
+      // Tab was closed since last time; fall through and create a new one.
+    }
+  }
+
+  const tab = await chrome.tabs.create({ url, windowId, active: false });
+  await chrome.storage.local.set({ workbenchTabId: tab.id });
+  return tab;
 }
 
 async function openWorkspace() {
