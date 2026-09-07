@@ -32,3 +32,12 @@ Settings are saved locally via `chrome.storage.local` and persist across browser
 - `popup.html` / `popup.js` — toolbar popup with the "Open perfload workspace" action
 - `options.html` / `options.js` — settings page for the Workbench URL
 - `styles.css` — shared styling for popup and options pages
+
+## Updating the Chrome Web Store listing
+
+1. Bump `version` in `manifest.json` — the store rejects an upload whose version isn't higher than what's currently published.
+2. Build the package: `make build`. This produces `dist/perfload-workspace-launcher-<version>.zip`.
+3. Go to the [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole) and select this extension.
+4. **Package tab** — upload the new zip, then submit for review.
+5. **Store listing tab** — update the title/description if they've changed (see `store-assets/overview.txt` for the current copy), and swap in updated screenshots from `store-assets/` if the UI changed.
+6. Submit for review. Metadata-only changes are usually reviewed quickly; a new package upload always goes through review.
