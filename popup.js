@@ -41,14 +41,14 @@ async function openWorkspace() {
 
   const currentWindow = await chrome.windows.getCurrent();
 
-  // Only the Workbench is opened directly — from there, the in-page "perfload
+  // Only the Workbench is opened directly — from there, the in-page "PerfLoad
   // dashboard →" link opens the Dashboard as a real user click, which properly
   // establishes an opener relationship so later window.open(url, name) calls
   // reliably reuse that tab (something chrome.tabs.create never allows for).
   const workbenchTab = await findOrCreateTab(config.workbenchUrl, currentWindow.id);
 
   const groupId = await chrome.tabs.group({ tabIds: [workbenchTab.id] });
-  await chrome.tabGroups.update(groupId, { title: 'perfload', color: 'blue' });
+  await chrome.tabGroups.update(groupId, { title: 'PerfLoad', color: 'blue' });
 
   await chrome.tabs.update(workbenchTab.id, { active: true });
   await chrome.windows.update(workbenchTab.windowId, { focused: true });

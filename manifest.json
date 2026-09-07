@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "PerfLoad Workspace Launcher",
   "version": "1.11",
-  "description": "Opens the perfload Workbench, grouped under a Chrome tab group.",
+  "description": "Opens the PerfLoad Workbench, grouped under a Chrome tab group.",
   "permissions": [
     "tabGroups",
     "storage"
