@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>curl-load Launcher</title>
+  <title>perfload Launcher</title>
   <link rel="stylesheet" type="text/css" href="styles.css">
 </head>
 <body class="popup">
-  <h2>curl-load</h2>
-  <button type="button" id="openWorkspace">Open curl-load workspace</button>
+  <h2>perfload</h2>
+  <button type="button" id="openWorkspace">Open perfload workspace</button>
   <p id="status"></p>
 
   <div class="docker-section" id="dockerSection">
@@ -20,12 +20,12 @@
         </svg>
       </button>
     </div>
-    <code id="dockerCommand">docker run -p 3000:3000 -v curl-load-runs:/app/runs curlload/curl-load-runner:latest</code>
+    <code id="dockerCommand">docker run -p 3000:3000 -v perfload-runs:/app/runs perfload/perfload-runner:latest</code>
   </div>
 
   <div class="footer-links">
     <a href="#" id="openOptions">&#9881; Configure URL</a>
-    <a href="https://github.com/support-curl-load/curl-load-support" target="_blank" rel="noopener noreferrer">Help &amp; Support</a>
+    <a href="https://github.com/support-perfload/perfload-support" target="_blank" rel="noopener noreferrer">Help &amp; Support</a>
   </div>
   <script src="config.js"></script>
   <script src="popup.js"></script>

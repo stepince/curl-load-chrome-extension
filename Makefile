@@ -1,4 +1,4 @@
-NAME := curl-load-workspace-launcher
+NAME := perfload-workspace-launcher
 VERSION := $(shell node -p "require('./manifest.json').version")
 OUT := dist/$(NAME)-$(VERSION).zip
 
