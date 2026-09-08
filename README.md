@@ -39,5 +39,5 @@ Settings are saved locally via `chrome.storage.local` and persist across browser
 2. Build the package: `make build`. This produces `dist/perfload-workspace-launcher-<version>.zip`.
 3. Go to the [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole) and select this extension.
 4. **Package tab** — upload the new zip, then submit for review.
-5. **Store listing tab** — update the title/description if they've changed (see `store-assets/overview.txt` for the current copy), and swap in updated screenshots from `store-assets/` if the UI changed.
-6. Submit for review. Metadata-only changes are usually reviewed quickly; a new package upload always goes through review.
+5. Wait for that review to finish — the **Store listing tab** fields are locked while a package upload is in review.
+6. **Store listing tab** — update the title/description if they've changed (see `store-assets/overview.txt` for the current copy), and swap in updated screenshots from `store-assets/` if the UI changed. Submit for review. Metadata-only changes are usually reviewed quickly; a new package upload always goes through review.
