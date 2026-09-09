@@ -33,6 +33,14 @@ Settings are saved locally via `chrome.storage.local` and persist across browser
 - `options.html` / `options.js` — settings page for the Workbench URL
 - `styles.css` — shared styling for popup and options pages
 
+## Building
+
+```
+make build
+```
+
+Zips up the extension's source files (`manifest.json`, `config.js`, `*.html`, `*.js`, `styles.css`, `icons/`) into `dist/perfload-workspace-launcher-<version>.zip`, where `<version>` comes from `manifest.json`. Run `make clean` to remove the `dist/` directory.
+
 ## Updating the Chrome Web Store listing
 
 1. Bump `version` in `manifest.json` — the store rejects an upload whose version isn't higher than what's currently published.
